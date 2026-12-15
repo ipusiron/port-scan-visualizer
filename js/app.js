@@ -360,6 +360,7 @@
   function openHelp() {
     lastFocused = document.activeElement;
     $('helpModal').hidden = false;
+    $('helpModal').querySelector('.modal-box').scrollTop = 0;
     $('closeModal').focus();
   }
 

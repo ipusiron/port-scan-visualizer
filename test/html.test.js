@@ -4,6 +4,14 @@ import fs from 'node:fs';
 import { read, load, core } from './load.js';
 
 const html = read('index.html');
+test('ヘルプ本文へTabで移動し、背面のスクロールを防いで再表示時は先頭に戻す', () => {
+  const body = html.match(/<div id="helpBody"[^>]*>/)[0];
+  assert.match(body, /tabindex="0"/);
+  assert.match(body, /aria-labelledby="helpTitle"/);
+  assert.match(read('style.css'), /html:has\(#helpModal:not\(\[hidden\]\)\)\s*\{\s*overflow: hidden/);
+  assert.match(read('style.css'), /\.modal-box\s*\{[^}]*overscroll-behavior: contain/);
+  assert.match(read('js/app.js'), /querySelector\('\.modal-box'\)\.scrollTop = 0/);
+});
 const C = core();
 const { MESSAGES, HELP, t } = load('js/messages.js').PsvMessages;
 const SCRIPTS = ['js/theme-init.js', 'js/psv-core.js', 'js/messages.js', 'js/i18n.js', 'js/theme.js', 'js/app.js'];
